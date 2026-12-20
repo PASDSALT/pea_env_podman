@@ -73,8 +73,8 @@ Add `:pea` and `:pea_env_podman` to your `mix.exs` dependencies:
 ```elixir
 def deps do
   [
-    {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
-    {:pea_env_podman, github: "PASDSALT/pea_env_podman", tag: "v0.1.0"}
+    {:pea, "~> 0.1.1"},
+    {:pea_env_podman, "~> 0.1.1"}
   ]
 end
 ```
@@ -118,7 +118,7 @@ To run sidecar services alongside the workspace container—reachable on `127.0.
 :ok = Pea.stop_session(session)
 ```
 
-See Pea's [Environments](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/topics/environments.md) and [How to run a session in an env](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/howtos/how-to-run-a-session-in-an-env.md) guides for more on session environments and sharing an env with subagents.
+See Pea's [Environments](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/topics/environments.md) and [How to run a session in an env](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-run-a-session-in-an-env.md) guides for more on session environments and sharing an env with subagents.
 
 ### Run the test suite
 
@@ -140,5 +140,5 @@ The MIT License covers Pea.Env.Podman's original code, Containerfile, tests, exa
 
 Mix fetches dependencies separately, each under its own license:
 
-- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, pinned at `v0.1.0`), [nimble_options](https://hex.pm/packages/nimble_options) (Apache 2.0), [yaml_elixir](https://hex.pm/packages/yaml_elixir) (MIT, with transitive dependency [yamerl](https://hex.pm/packages/yamerl), BSD 2-Clause), and [jason](https://hex.pm/packages/jason) (Apache 2.0), along with Pea's Hex dependencies.
+- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.1.1`), [nimble_options](https://hex.pm/packages/nimble_options) (Apache 2.0), [yaml_elixir](https://hex.pm/packages/yaml_elixir) (MIT, with transitive dependency [yamerl](https://hex.pm/packages/yamerl), BSD 2-Clause), and [jason](https://hex.pm/packages/jason) (Apache 2.0), along with Pea's Hex dependencies.
 - **Development and test:** [credo](https://hex.pm/packages/credo) (MIT), [dialyxir](https://hex.pm/packages/dialyxir) (Apache 2.0), and [ex_doc](https://hex.pm/packages/ex_doc) (Apache 2.0).

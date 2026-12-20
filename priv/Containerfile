@@ -1,0 +1,4 @@
+# The default workspace image for Pea.Env.Podman.
+# Build it with: mix pea_env_podman.build
+FROM docker.io/library/alpine:3.22
+RUN apk add --no-cache bash coreutils procps util-linux grep sed findutils curl git ca-certificates busybox-extras

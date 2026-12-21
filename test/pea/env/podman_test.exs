@@ -60,7 +60,7 @@ defmodule Pea.Env.PodmanDriverTest do
         ExUnit.CaptureLog.capture_log(fn ->
           {:ok, session} =
             Pea.start_session(
-              model: Pea.Model.new(Pea.API.LlamaCpp, "qwen3-8b"),
+              model: Pea.Model.new(Pea.API.LocalMessages, "qwen3-8b"),
               root: root,
               env: {Podman, cache_dir: Path.join(dir, "cache")}
             )

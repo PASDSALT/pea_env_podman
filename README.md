@@ -73,13 +73,13 @@ Add `:pea` and `:pea_env_podman` to your `mix.exs` dependencies:
 ```elixir
 def deps do
   [
-    {:pea, "~> 0.1.1"},
-    {:pea_env_podman, "~> 0.1.1"}
+    {:pea, "~> 0.2.0"},
+    {:pea_env_podman, "~> 0.2.0"}
   ]
 end
 ```
 
-### Run the standalone offline example (no `llama-server` or API keys needed)
+### Run the standalone offline example (no model server or API keys needed)
 
 From a checkout of this repository, after building the default workspace image (`mix pea_env_podman.build`), run [examples/offline.exs](examples/offline.exs). It creates a disposable temp workspace and cache directory, runs a `:setup` command inside a real Podman pod, verifies in-container file reads/writes and a shell command, confirms session cleanup, and starts and stops a Pea session—making no model calls:
 
@@ -95,7 +95,7 @@ Pass `Pea.Env.Podman` as the session's `:env`. The snippet below mounts the curr
 ```elixir
 {:ok, session} =
   Pea.start_session(
-    model: Pea.Model.new(Pea.API.LlamaCpp, "qwen3-8b"),
+    model: Pea.Model.new(Pea.API.LocalMessages, "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M"),
     root: File.cwd!(),
     tools: [Pea.Tool.Read, Pea.Tool.Write, Pea.Tool.Edit, Pea.Tool.Bash],
     env: Pea.Env.Podman
@@ -109,7 +109,7 @@ To run sidecar services alongside the workspace container—reachable on `127.0.
 ```elixir
 {:ok, session} =
   Pea.start_session(
-    model: Pea.Model.new(Pea.API.LlamaCpp, "qwen3-8b"),
+    model: Pea.Model.new(Pea.API.LocalMessages, "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M"),
     root: File.cwd!(),
     tools: [Pea.Tool.Read, Pea.Tool.Write, Pea.Tool.Edit, Pea.Tool.Bash],
     env: {Pea.Env.Podman, kube: "dev/pod.yaml"}
@@ -118,7 +118,7 @@ To run sidecar services alongside the workspace container—reachable on `127.0.
 :ok = Pea.stop_session(session)
 ```
 
-See Pea's [Environments](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/topics/environments.md) and [How to run a session in an env](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-run-a-session-in-an-env.md) guides for more on session environments and sharing an env with subagents.
+See Pea's [Environments](https://github.com/PASDSALT/pea/blob/v0.2.0/guides/topics/environments.md) and [How to run a session in an env](https://github.com/PASDSALT/pea/blob/v0.2.0/guides/howtos/how-to-run-a-session-in-an-env.md) guides for more on session environments and sharing an env with subagents.
 
 ### Run the test suite
 
@@ -140,5 +140,5 @@ The MIT License covers Pea.Env.Podman's original code, Containerfile, tests, exa
 
 Mix fetches dependencies separately, each under its own license:
 
-- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.1.1`), [nimble_options](https://hex.pm/packages/nimble_options) (Apache 2.0), [yaml_elixir](https://hex.pm/packages/yaml_elixir) (MIT, with transitive dependency [yamerl](https://hex.pm/packages/yamerl), BSD 2-Clause), and [jason](https://hex.pm/packages/jason) (Apache 2.0), along with Pea's Hex dependencies.
+- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.2.0`), [nimble_options](https://hex.pm/packages/nimble_options) (Apache 2.0), [yaml_elixir](https://hex.pm/packages/yaml_elixir) (MIT, with transitive dependency [yamerl](https://hex.pm/packages/yamerl), BSD 2-Clause), and [jason](https://hex.pm/packages/jason) (Apache 2.0), along with Pea's Hex dependencies.
 - **Development and test:** [credo](https://hex.pm/packages/credo) (MIT), [dialyxir](https://hex.pm/packages/dialyxir) (Apache 2.0), and [ex_doc](https://hex.pm/packages/ex_doc) (Apache 2.0).

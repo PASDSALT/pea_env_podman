@@ -4,13 +4,17 @@ defmodule PeaEnvPodman.MixProject do
   def project do
     [
       app: :pea_env_podman,
-      version: "0.1.1",
+      version: "0.2.0",
       description: "Run Pea sessions in rootless Podman pods with optional sidecar containers.",
       source_url: "https://github.com/PASDSALT/pea_env_podman",
       package: [
         licenses: ["MIT"],
-        links: %{"GitHub" => "https://github.com/PASDSALT/pea_env_podman"},
-        files: ~w(lib mix.exs README.md LICENSE .formatter.exs examples priv/Containerfile)
+        links: %{
+          "GitHub" => "https://github.com/PASDSALT/pea_env_podman",
+          "Changelog" => "https://github.com/PASDSALT/pea_env_podman/blob/main/CHANGELOG.md"
+        },
+        files:
+          ~w(lib mix.exs README.md CHANGELOG.md LICENSE .formatter.exs examples priv/Containerfile)
       ],
       elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
@@ -33,7 +37,7 @@ defmodule PeaEnvPodman.MixProject do
 
   defp deps do
     [
-      {:pea, "~> 0.1.1"},
+      {:pea, "~> 0.2.0"},
       {:nimble_options, "~> 1.1"},
       # Reads the :kube file. Its Pod goes back to podman as JSON.
       {:yaml_elixir, "~> 2.13.1"},
@@ -62,8 +66,8 @@ defmodule PeaEnvPodman.MixProject do
   defp docs do
     [
       main: "readme",
-      source_ref: "v0.1.1",
-      extras: ["README.md"]
+      source_ref: "v0.2.0",
+      extras: ["README.md", "CHANGELOG.md"]
     ]
   end
 
